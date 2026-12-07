@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data noupdate="1">
+        <record id="analytic_plan_pets" model="account.analytic.plan">
+            <field name="name">Pets</field>
+            <field name="default_applicability">optional</field>
+        </record>
+    </data>
+
+    <!-- On install and every update: companies without plan get the default one -->
+    <function model="res.company" name="_set_default_shelter_analytic_plan"/>
+
+</odoo>

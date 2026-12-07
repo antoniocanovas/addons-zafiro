@@ -24,7 +24,7 @@ class ProductProduct(models.Model):
     def _create_pet_analytic_account(self):
         """ Pets with an internal reference get an analytic account (code = reference)
             and an analytic distribution model for the product (product_analytic). """
-        plan = self.env.company.shelter_analytic_plan
+        plan = self.env.company.shelter_analytic_plan or self.env.company._default_shelter_analytic_plan()
         if not plan:
             return
         for product in self.filtered(lambda p: p.pet_ok and p.default_code and not p.analytic_distribution_model_ids):

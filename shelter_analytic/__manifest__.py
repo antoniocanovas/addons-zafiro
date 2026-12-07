@@ -11,6 +11,7 @@ Shelter pet analytic
         'product_analytic',
     ],
     'data': [
+        'data/analytic_plan.xml',
         'views/product_views.xml',
         'views/res_company_views.xml',
     ],

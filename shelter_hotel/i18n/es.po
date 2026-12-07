@@ -4,18 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 16.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-02-18 16:33+0000\n"
-"PO-Revision-Date: 2023-02-18 17:49+0100\n"
+"POT-Creation-Date: 2026-12-07 21:00+0000\n"
+"PO-Revision-Date: 2026-12-07 21:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: \n"
-"X-Generator: Poedit 3.2.2\n"
+"Content-Transfer-Encoding: \n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: shelter_hotel
 #: model:ir.model.fields,field_description:shelter_hotel.field_shelter_reservation__message_needaction
@@ -119,6 +118,11 @@ msgid "Country"
 msgstr "País"
 
 #. module: shelter_hotel
+#: model:ir.model,website_form_label:shelter_hotel.model_res_partner
+msgid "Create a Customer"
+msgstr "Crear un cliente"
+
+#. module: shelter_hotel
 #: model_terms:ir.actions.act_window,help:shelter_hotel.action_shelter_room
 msgid "Create a room of your shelter volunteers home ... and other"
 msgstr "Crea una plaza de mascota en el hogar de un voluntario … u otros"
@@ -151,10 +155,13 @@ msgid "Default calendar view for shelter.reservation"
 msgstr "Calendario por defecto para reservas"
 
 #. module: shelter_hotel
+#: model:ir.model.fields,field_description:shelter_hotel.field_product_product__display_name
+#: model:ir.model.fields,field_description:shelter_hotel.field_product_template__display_name
+#: model:ir.model.fields,field_description:shelter_hotel.field_res_partner__display_name
 #: model:ir.model.fields,field_description:shelter_hotel.field_shelter_reservation__display_name
 #: model:ir.model.fields,field_description:shelter_hotel.field_shelter_room__display_name
 msgid "Display Name"
-msgstr "Nombre mostrado"
+msgstr "Nombre para mostrar"
 
 #. module: shelter_hotel
 #: model:ir.model.fields.selection,name:shelter_hotel.selection__shelter_room__type__dog
@@ -197,12 +204,6 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr "Icono de tipo de fuente, p.e. fa-tasks"
 
 #. module: shelter_hotel
-#: model_terms:ir.ui.view,arch_db:shelter_hotel.shelter_reservation_default_search
-#: model_terms:ir.ui.view,arch_db:shelter_hotel.shelter_room_default_search
-msgid "Group By"
-msgstr "Agrupar por"
-
-#. module: shelter_hotel
 #: model:ir.model.fields,field_description:shelter_hotel.field_shelter_reservation__has_message
 #: model:ir.model.fields,field_description:shelter_hotel.field_shelter_room__has_message
 msgid "Has Message"
@@ -225,6 +226,9 @@ msgid "Home Reservations"
 msgstr "Reservas"
 
 #. module: shelter_hotel
+#: model:ir.model.fields,field_description:shelter_hotel.field_product_product__id
+#: model:ir.model.fields,field_description:shelter_hotel.field_product_template__id
+#: model:ir.model.fields,field_description:shelter_hotel.field_res_partner__id
 #: model:ir.model.fields,field_description:shelter_hotel.field_shelter_reservation__id
 #: model:ir.model.fields,field_description:shelter_hotel.field_shelter_room__id
 msgid "ID"
@@ -263,12 +267,6 @@ msgid "Is Follower"
 msgstr "Es seguidor"
 
 #. module: shelter_hotel
-#: model:ir.model.fields,field_description:shelter_hotel.field_shelter_reservation____last_update
-#: model:ir.model.fields,field_description:shelter_hotel.field_shelter_room____last_update
-msgid "Last Modified on"
-msgstr "Última modificación el"
-
-#. module: shelter_hotel
 #: model:ir.model.fields,field_description:shelter_hotel.field_shelter_reservation__write_uid
 #: model:ir.model.fields,field_description:shelter_hotel.field_shelter_room__write_uid
 msgid "Last Updated by"
@@ -287,12 +285,6 @@ msgid "Location"
 msgstr "Ubicación"
 
 #. module: shelter_hotel
-#: model:ir.model.fields,field_description:shelter_hotel.field_shelter_reservation__message_main_attachment_id
-#: model:ir.model.fields,field_description:shelter_hotel.field_shelter_room__message_main_attachment_id
-msgid "Main Attachment"
-msgstr "Anexo principal"
-
-#. module: shelter_hotel
 #: model:ir.model.fields,field_description:shelter_hotel.field_shelter_reservation__message_has_error
 #: model:ir.model.fields,field_description:shelter_hotel.field_shelter_room__message_has_error
 msgid "Message Delivery error"
@@ -303,11 +295,6 @@ msgstr "Mensajes con errores de entrega"
 #: model:ir.model.fields,field_description:shelter_hotel.field_shelter_room__message_ids
 msgid "Messages"
 msgstr "Mensajes"
-
-#. module: shelter_hotel
-#: model:ir.model.fields,field_description:shelter_hotel.field_shelter_room__mobile
-msgid "Mobile"
-msgstr "Móvil"
 
 #. module: shelter_hotel
 #: model:ir.model.fields,field_description:shelter_hotel.field_shelter_reservation__my_activity_date_deadline
@@ -372,7 +359,7 @@ msgstr "Número de errores"
 #. module: shelter_hotel
 #: model:ir.model.fields,help:shelter_hotel.field_shelter_reservation__message_needaction_counter
 #: model:ir.model.fields,help:shelter_hotel.field_shelter_room__message_needaction_counter
-msgid "Number of messages which requires an action"
+msgid "Number of messages requiring action"
 msgstr "Número de mensajes que requieren una acción"
 
 #. module: shelter_hotel
@@ -416,7 +403,13 @@ msgstr "Plantilla de producto"
 #. module: shelter_hotel
 #: model:ir.model,name:shelter_hotel.model_product_product
 msgid "Product Variant"
-msgstr "Variantes de producto"
+msgstr "Variante de producto"
+
+#. module: shelter_hotel
+#: model:ir.model.fields,field_description:shelter_hotel.field_shelter_reservation__rating_ids
+#: model:ir.model.fields,field_description:shelter_hotel.field_shelter_room__rating_ids
+msgid "Ratings"
+msgstr "Valoraciones"
 
 #. module: shelter_hotel
 #: model:ir.actions.act_window,name:shelter_hotel.action_view_product_reservations

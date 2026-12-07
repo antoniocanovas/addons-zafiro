@@ -4,37 +4,32 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 16.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-03-01 12:13+0000\n"
-"PO-Revision-Date: 2023-03-01 13:21+0100\n"
+"POT-Creation-Date: 2026-12-07 20:59+0000\n"
+"PO-Revision-Date: 2026-12-07 20:59+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: \n"
-"X-Generator: Poedit 3.2.2\n"
+"Content-Transfer-Encoding: \n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: shelter_pet
 #: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_kanban_view
-msgid "<b>Exp: </b>"
-msgstr ""
+msgid "<b>Birthdate: </b>"
+msgstr "<b>Fecha de nacimiento: </b>"
 
 #. module: shelter_pet
+#: model_terms:ir.ui.view,arch_db:shelter_pet.project_task_pet_kanban_inh
 #: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_kanban_view
 msgid "<b>Home: </b>"
 msgstr "<b>Casa: </b>"
 
 #. module: shelter_pet
 #: model_terms:ir.ui.view,arch_db:shelter_pet.project_task_pet_kanban_inh
-msgid "<b>Home:</b>"
-msgstr "<b>Casa: </b>"
-
-#. module: shelter_pet
-#: model_terms:ir.ui.view,arch_db:shelter_pet.project_task_pet_kanban_inh
-msgid "<b>Pet:</b>"
+msgid "<b>Pet: </b>"
 msgstr "<b>Peludo: </b>"
 
 #. module: shelter_pet
@@ -43,41 +38,16 @@ msgid "<b>Sex: </b>"
 msgstr "<b>Sexo: </b>"
 
 #. module: shelter_pet
+#: model_terms:ir.ui.view,arch_db:shelter_pet.project_task_pet_kanban_inh
 #: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_kanban_view
-msgid "<b>Veterinay: </b>"
+msgid "<b>Veterinary: </b>"
 msgstr "<b>Veterinario: </b>"
 
 #. module: shelter_pet
 #: model_terms:ir.ui.view,arch_db:shelter_pet.project_task_pet_kanban_inh
-msgid "<b>Veterinay:</b>"
-msgstr "<b>Veterinario: </b>"
-
-#. module: shelter_pet
 #: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_kanban_view
 msgid "<b>Volunteer: </b>"
 msgstr "<b>Voluntario: </b>"
-
-#. module: shelter_pet
-#: model_terms:ir.ui.view,arch_db:shelter_pet.project_task_pet_kanban_inh
-msgid "<b>Volunteer:</b>"
-msgstr "<b>Voluntario: </b>"
-
-#. module: shelter_pet
-#: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_kanban_view
-msgid "<b>birthdate: </b>"
-msgstr "<b>Fecha nacimiento: </b>"
-
-#. module: shelter_pet
-#: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_form_view
-msgid ""
-"<span attrs=\"{'invisible': [('pricelist_item_count', '=', 1)]}\">\n"
-"                                    Extra Prices\n"
-"                                </span>\n"
-"                                <span attrs=\"{'invisible': "
-"[('pricelist_item_count', '!=', 1)]}\">\n"
-"                                    Extra Price\n"
-"                                </span>"
-msgstr ""
 
 #. module: shelter_pet
 #: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_form_view
@@ -93,7 +63,7 @@ msgstr "Donativo adopción"
 #: model:ir.model.fields,field_description:shelter_pet.field_product_product__pet_origin
 #: model:ir.model.fields,field_description:shelter_pet.field_product_template__pet_origin
 msgid "Alias"
-msgstr ""
+msgstr "Alias"
 
 #. module: shelter_pet
 #: model:ir.model.fields.selection,name:shelter_pet.selection__res_partner__shelter_state__approved
@@ -110,6 +80,12 @@ msgstr "Archivado"
 #: model:product.stage,name:shelter_pet.product_stage_avaiable
 msgid "Available"
 msgstr "Disponible"
+
+#. module: shelter_pet
+#: model:ir.model.fields,field_description:shelter_pet.field_product_product__pet_behaviour
+#: model:ir.model.fields,field_description:shelter_pet.field_product_template__pet_behaviour
+msgid "Behaviour"
+msgstr "Comportamiento"
 
 #. module: shelter_pet
 #: model:ir.model.fields,field_description:shelter_pet.field_product_product__birthdate
@@ -134,6 +110,7 @@ msgstr "Documenta tus tareas con veterinarios."
 
 #. module: shelter_pet
 #: model:ir.model.fields,field_description:shelter_pet.field_product_product__pet_breed
+#: model:ir.model.fields,field_description:shelter_pet.field_product_template__pet_breed
 msgid "Breed"
 msgstr "Raza"
 
@@ -143,14 +120,15 @@ msgid "Can be Sold"
 msgstr "Puede ser vendido"
 
 #. module: shelter_pet
+#: model:ir.model.fields,field_description:shelter_pet.field_product_product__pet_castration
+#: model:ir.model.fields,field_description:shelter_pet.field_product_template__pet_castration
+msgid "Castration"
+msgstr "Castración"
+
+#. module: shelter_pet
 #: model:product.stage,name:shelter_pet.product_stage_ceproamur>
 msgid "Ceproamur"
 msgstr "Ceproamur"
-
-#. module: shelter_pet
-#: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_form_view
-msgid "Chip"
-msgstr ""
 
 #. module: shelter_pet
 #: model:ir.model.fields,field_description:shelter_pet.field_partner_type__code
@@ -175,8 +153,9 @@ msgstr "Colaboraciones"
 #: model:ir.model.fields,field_description:shelter_pet.field_partner_type__color
 #: model:ir.model.fields,field_description:shelter_pet.field_product_product__pet_color
 #: model:ir.model.fields,field_description:shelter_pet.field_product_template__pet_color
+#: model:ir.model.fields,field_description:shelter_pet.field_res_users__color
 msgid "Color"
-msgstr ""
+msgstr "Color"
 
 #. module: shelter_pet
 #: model:ir.model.fields,field_description:shelter_pet.field_res_company__network_type_id
@@ -192,6 +171,16 @@ msgstr "Compañías"
 #: model:ir.model,name:shelter_pet.model_res_partner
 msgid "Contact"
 msgstr "Contacto"
+
+#. module: shelter_pet
+#: model:ir.model,website_form_label:shelter_pet.model_res_partner
+msgid "Create a Customer"
+msgstr "Crear un cliente"
+
+#. module: shelter_pet
+#: model:ir.model,website_form_label:shelter_pet.model_project_task
+msgid "Create a Task"
+msgstr "Crear una tarea"
 
 #. module: shelter_pet
 #: model:ir.model.fields,field_description:shelter_pet.field_partner_type__create_uid
@@ -237,8 +226,21 @@ msgid "Default parent location"
 msgstr "Ubicación padre por defecto"
 
 #. module: shelter_pet
+#: model:ir.model.fields,field_description:shelter_pet.field_product_product__pet_deworming
+#: model:ir.model.fields,field_description:shelter_pet.field_product_template__pet_deworming
+msgid "Deworming"
+msgstr "Desparasitación"
+
+#. module: shelter_pet
 #: model:ir.model.fields,field_description:shelter_pet.field_partner_type__display_name
+#: model:ir.model.fields,field_description:shelter_pet.field_product_product__display_name
 #: model:ir.model.fields,field_description:shelter_pet.field_product_stage__display_name
+#: model:ir.model.fields,field_description:shelter_pet.field_product_template__display_name
+#: model:ir.model.fields,field_description:shelter_pet.field_project_task__display_name
+#: model:ir.model.fields,field_description:shelter_pet.field_res_company__display_name
+#: model:ir.model.fields,field_description:shelter_pet.field_res_partner__display_name
+#: model:ir.model.fields,field_description:shelter_pet.field_res_users__display_name
+#: model:ir.model.fields,field_description:shelter_pet.field_stock_location__display_name
 msgid "Display Name"
 msgstr "Nombre"
 
@@ -246,11 +248,6 @@ msgstr "Nombre"
 #: model:product.stage,name:shelter_pet.product_stage_done
 msgid "Done"
 msgstr "Adoptado"
-
-#. module: shelter_pet
-#: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_form_view
-msgid "Expedient number"
-msgstr "Nº expediente"
 
 #. module: shelter_pet
 #: model:product.stage,name:shelter_pet.product_stage_external
@@ -273,11 +270,6 @@ msgid "Female"
 msgstr "Hembra"
 
 #. module: shelter_pet
-#: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_search_view
-msgid "Group By"
-msgstr "Agrupado por"
-
-#. module: shelter_pet
 #: model:ir.model.fields,field_description:shelter_pet.field_product_product__hair
 #: model:ir.model.fields,field_description:shelter_pet.field_product_template__hair
 msgid "Hair"
@@ -297,9 +289,16 @@ msgstr "Casas"
 
 #. module: shelter_pet
 #: model:ir.model.fields,field_description:shelter_pet.field_partner_type__id
+#: model:ir.model.fields,field_description:shelter_pet.field_product_product__id
 #: model:ir.model.fields,field_description:shelter_pet.field_product_stage__id
+#: model:ir.model.fields,field_description:shelter_pet.field_product_template__id
+#: model:ir.model.fields,field_description:shelter_pet.field_project_task__id
+#: model:ir.model.fields,field_description:shelter_pet.field_res_company__id
+#: model:ir.model.fields,field_description:shelter_pet.field_res_partner__id
+#: model:ir.model.fields,field_description:shelter_pet.field_res_users__id
+#: model:ir.model.fields,field_description:shelter_pet.field_stock_location__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: shelter_pet
 #: model:ir.model.fields,field_description:shelter_pet.field_project_task__product_image
@@ -315,12 +314,6 @@ msgstr "Notas internas"
 #: model:ir.model,name:shelter_pet.model_stock_location
 msgid "Inventory Locations"
 msgstr "Ubicaciones de inventario"
-
-#. module: shelter_pet
-#: model:ir.model.fields,field_description:shelter_pet.field_partner_type____last_update
-#: model:ir.model.fields,field_description:shelter_pet.field_product_stage____last_update
-msgid "Last Modified on"
-msgstr "Última modificación"
 
 #. module: shelter_pet
 #: model:ir.model.fields,field_description:shelter_pet.field_partner_type__write_uid
@@ -354,7 +347,7 @@ msgstr "Gestión"
 #. module: shelter_pet
 #: model:ir.model.fields,field_description:shelter_pet.field_res_company__management_type_id
 msgid "Management type"
-msgstr "Type de gestión"
+msgstr "Tipo de gestión"
 
 #. module: shelter_pet
 #: model:ir.model.fields,field_description:shelter_pet.field_partner_type__name
@@ -432,12 +425,12 @@ msgstr "Preadopción"
 #. module: shelter_pet
 #: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_form_view
 msgid "Print Labels"
-msgstr "Etiquetas de impresión"
+msgstr "Imprimir etiquetas"
 
 #. module: shelter_pet
 #: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_form_view
 msgid "Process"
-msgstr "Procesar"
+msgstr "Proceso"
 
 #. module: shelter_pet
 #: model:ir.model,name:shelter_pet.model_product_template
@@ -454,12 +447,12 @@ msgstr "Categoría"
 #. module: shelter_pet
 #: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_form_view
 msgid "Product Name"
-msgstr "Nombre de product"
+msgstr "Nombre del peludo"
 
 #. module: shelter_pet
 #: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_search_view
 msgid "Product Pet"
-msgstr "Es peludo"
+msgstr "Peludos"
 
 #. module: shelter_pet
 #: model:ir.model,name:shelter_pet.model_product_stage
@@ -469,7 +462,7 @@ msgstr "Etapa"
 #. module: shelter_pet
 #: model:ir.model,name:shelter_pet.model_product_product
 msgid "Product Variant"
-msgstr "Variantes de producto"
+msgstr "Variante de producto"
 
 #. module: shelter_pet
 #: model:ir.model.fields,field_description:shelter_pet.field_project_task__project_type
@@ -490,11 +483,6 @@ msgstr "Tipo de proyecto para tareas de gestión, rescate y traslados"
 #: model:ir.model.fields,help:shelter_pet.field_res_company__veterinary_type_id
 msgid "Proyect type for verterinary tasks"
 msgstr "Tipo de proyecto para tareas de veterinarios"
-
-#. module: shelter_pet
-#: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_form_view
-msgid "Rating"
-msgstr "Puntuación"
 
 #. module: shelter_pet
 #: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_form_view
@@ -574,6 +562,12 @@ msgid "Shelter notes:"
 msgstr "Notas:"
 
 #. module: shelter_pet
+#: model:ir.model.fields,field_description:shelter_pet.field_res_partner__shelter_task_ids
+#: model:ir.model.fields,field_description:shelter_pet.field_res_users__shelter_task_ids
+msgid "Shelter tasks"
+msgstr "Tareas de la protectora"
+
+#. module: shelter_pet
 #: model:ir.actions.act_window,name:shelter_pet.action_shelter_veterinary_task
 msgid "Shelter veterinary tasks"
 msgstr "Tareas de veterinario"
@@ -581,7 +575,7 @@ msgstr "Tareas de veterinario"
 #. module: shelter_pet
 #: model_terms:ir.ui.view,arch_db:shelter_pet.res_partner_pet_search_inh
 msgid "Staff"
-msgstr ""
+msgstr "Personal"
 
 #. module: shelter_pet
 #: model:ir.model.fields,field_description:shelter_pet.field_product_product__stage_id
@@ -612,6 +606,11 @@ msgid "Stage sequence"
 msgstr "Secuencia de etapa"
 
 #. module: shelter_pet
+#: model:ir.model.fields,field_description:shelter_pet.field_product_product__stage_tree_sequence
+msgid "Stage tree sequence"
+msgstr "Secuencia de etapa en lista"
+
+#. module: shelter_pet
 #: model:ir.model.fields,field_description:shelter_pet.field_res_partner__shelter_state
 #: model:ir.model.fields,field_description:shelter_pet.field_res_users__shelter_state
 msgid "Survey status"
@@ -619,8 +618,6 @@ msgstr "Estado de encuesta"
 
 #. module: shelter_pet
 #: model:ir.model,name:shelter_pet.model_project_task
-#: model:ir.model.fields,field_description:shelter_pet.field_res_partner__task_ids
-#: model:ir.model.fields,field_description:shelter_pet.field_res_users__task_ids
 msgid "Task"
 msgstr "Tarea"
 
@@ -636,7 +633,7 @@ msgstr "Tareas"
 #: model_terms:ir.ui.view,arch_db:shelter_pet.product_only_product_pet_form_inh
 #: model_terms:ir.ui.view,arch_db:shelter_pet.product_only_template_pet_form_inh
 msgid "Tasks / Leads"
-msgstr "Tareas de oportunidades"
+msgstr "Tareas / Oportunidades"
 
 #. module: shelter_pet
 #: model_terms:ir.ui.view,arch_db:shelter_pet.view_res_partner_pet_form_inh
@@ -662,6 +659,46 @@ msgid ""
 msgstr ""
 "Este usuario será el responsable de próximas actividades relacionadas a "
 "traslados ."
+
+#. module: shelter_pet
+#: model:ir.model.fields,field_description:shelter_pet.field_product_stage__tree_sequence
+msgid "Tree sequence"
+msgstr "Secuencia en lista"
+
+#. module: shelter_pet
+#: model:ir.model.fields,help:shelter_pet.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"            #tags Set tags on the task\n"
+"            @user Assign the task to a user\n"
+"            ! Set the task a medium priority\n"
+"            !! Set the task a high priority\n"
+"            !!! Set the task a urgent priority\n"
+"\n"
+"            Make sure to use the right format and order e.g. Improve the configuration screen #feature #v16 @Mitchell !"
+msgstr ""
+"Utiliza estas palabras clave en el título para establecer nuevas tareas:\n"
+"\n"
+"        30 h Asignar 30 horas a la tarea\n"
+"        #etiquetas Asignar etiquetas a la tarea\n"
+"        @usuario Asignar la tarea a un usuario\n"
+"        ! Asignar prioridad media a la tarea\n"
+"        !! Asignar prioridad alta a la tarea\n"
+"        !!! Asignar prioridad urgente a la tarea\n"
+"\n"
+"        Asegúrate de utilizar el formato y el orden correcto, por ejemplo: ¡Mejorar la pantalla de configuración 5 h #función #v16 @Mitchell!"
+
+#. module: shelter_pet
+#: model:ir.model,name:shelter_pet.model_res_users
+msgid "User"
+msgstr "Usuario"
+
+#. module: shelter_pet
+#: model:ir.model.fields,field_description:shelter_pet.field_product_product__pet_vaccine
+#: model:ir.model.fields,field_description:shelter_pet.field_product_template__pet_vaccine
+msgid "Vaccines"
+msgstr "Vacunas"
 
 #. module: shelter_pet
 #: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_kanban_view
@@ -726,4 +763,4 @@ msgstr "Te ayudamos en el seguimiento e historia"
 #. module: shelter_pet
 #: model_terms:ir.ui.view,arch_db:shelter_pet.shelter_product_pet_form_view
 msgid "e.g. Cheese Burger"
-msgstr "por ejemplo ‘Python’"
+msgstr "p. ej. Luna"
