@@ -9,10 +9,12 @@ Zafiro particular customizations
     'depends': [
         'shelter_website',
         'calendar',
+        'muk_web_theme',
     ],
     'data': [
         'views/sale_order_views.xml',
         'views/calendar_event_views.xml',
+        'views/website_templates.xml',
     ],
     'license': 'AGPL-3',
     'installable': True,

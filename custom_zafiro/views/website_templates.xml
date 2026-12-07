@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+
+    <template id="all_products_link_name_zafiro" inherit_id="website_sale.all_products_link_name" name="Zafiro: all pets link name">
+        <xpath expr="//span" position="replace">
+            <span placeholder="All products">Todos los peludos</span>
+        </xpath>
+    </template>
+
+    <template id="products_title_zafiro" inherit_id="website_sale.products" name="Zafiro: shop title">
+        <xpath expr="//h1[hasclass('o_wsale_shop_title')][@t-if='not category and not search']" position="replace">
+            <h1 class="o_wsale_shop_title h4-fs" t-if="not category and not search">Todos los peludos</h1>
+        </xpath>
+    </template>
+
+</odoo>
