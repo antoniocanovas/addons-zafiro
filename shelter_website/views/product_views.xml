@@ -21,6 +21,7 @@
                         <group string="eCommerce Shop" name="shop" attrs="{'invisible': [('sale_ok','=',False)]}">
                             <field name="website_url" invisible="1"/>
                             <field name="website_id" options="{'no_create': True}" groups="website.group_multi_website"/>
+                            <field name="hide_cart"/>
                             <field name="website_sequence" groups="base.group_no_one"/>
                             <field name="public_categ_ids" widget="many2many_tags" string="Categories"/>
                             <field name="website_ribbon_id" groups="base.group_no_one" options="{'no_quick_create': True}"/>
@@ -35,5 +36,17 @@
         </field>
     </record>
 
+
+    <record id="shelter_product_pet_search_view_hide_cart" model="ir.ui.view">
+        <field name="name">shelter.product.pet.search.hide.cart</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="shelter_pet.shelter_product_pet_search_view"/>
+        <field name="arch" type="xml">
+            <filter name="inactive" position="before">
+                <filter string="Hide Cart" name="hide_cart" domain="[('hide_cart','=',True)]"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
 
 </odoo>

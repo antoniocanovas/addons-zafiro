@@ -56,3 +56,15 @@ msgstr "comercio electrónico"
 #: model_terms:ir.ui.view,arch_db:shelter_website.product_shelter_pet_images_form
 msgid "eCommerce Shop"
 msgstr "tienda Comercio electrónico"
+
+#. module: shelter_website
+#: model:ir.model.fields,field_description:shelter_website.field_product_product__hide_cart
+#: model:ir.model.fields,field_description:shelter_website.field_product_template__hide_cart
+msgid "Hide Cart"
+msgstr "Ocultar carrito"
+
+#. module: shelter_website
+#: model:ir.model.fields,help:shelter_website.field_product_product__hide_cart
+#: model:ir.model.fields,help:shelter_website.field_product_template__hide_cart
+msgid "Hide 'Add to Cart' on the website and show 'Contact Us' instead."
+msgstr "Oculta 'Añadir al carrito' en la web y muestra 'Contáctenos' en su lugar."
