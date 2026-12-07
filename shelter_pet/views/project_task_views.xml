@@ -4,95 +4,62 @@
     <record id="project_task_pet_form_inh" model="ir.ui.view">
         <field name="name">Project Task Pet Form Inherited</field>
         <field name="model">project.task</field>
-        <field name="active" eval="True"/>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="priority">99</field>
         <field name="arch" type="xml">
-            <field name="kanban_state" position="before">
+            <xpath expr="//widget[@name='web_ribbon'][1]" position="before">
                 <field name="product_image" widget="image" class="oe_avatar"
-                       options="{'preview_image': 'image_128'}" no_label="1"
-                       attrs="{'invisible':[('product_image','=',False)]}"/>
-            </field>
+                       options="{'preview_image': 'image_128'}" nolabel="1"
+                       invisible="not product_image"/>
+            </xpath>
             <field name="user_ids" position="after">
                 <field name="product_id" domain="[('pet_ok','=',True)]"/>
-                <field name="home_id" attrs="{'invisible':[('product_id','=',False)]}"
+                <field name="home_id" invisible="not product_id"
                        domain="[('type_char','ilike','home')]"/>
             </field>
             <field name="description" position="before">
                 <group>
                     <group name="task_collaborators">
-                        <field name="veterinary_id" attrs="{'invisible':[('product_id','=',False)]}"
+                        <field name="veterinary_id" invisible="not product_id"
                                domain="[('type_char','ilike','veterinary')]"/>
                     </group>
                     <group>
-                        <field name="volunteer_id" attrs="{'invisible':[('product_id','=',False)]}"
+                        <field name="volunteer_id" invisible="not product_id"
                                domain="[('type_char','ilike','volunteer')]"/>
                     </group>
                 </group>
             </field>
         </field>
-        <field name="field_parent" eval="False"/>
-        <field name="groups_id" eval="[(6, 0, [])]"/>
-        <field name="inherit_id" ref="project.view_task_form2"/>
-        <field name="key" eval="False"/>
-        <field name="mode">extension</field>
-        <field name="priority">99</field>
-        <field name="type">form</field>
     </record>
-
 
     <record id="project_task_pet_kanban_inh" model="ir.ui.view">
         <field name="name">Project Task Pet Kanban Inherited</field>
         <field name="model">project.task</field>
-        <field name="active" eval="True"/>
-        <field name="arch" type="xml">
-            <data>
-                <templates position="before">
-                    <field name="product_id"/>
-                    <field name="home_id"/>
-                    <field name="veterinary_id"/>
-                    <field name="volunteer_id"/>
-                    <field name="product_image"/>
-                </templates>
-                <div name="date_deadline" position="before">
-                    <div class="oe_kanban_bottom_right">
-                        <span><b>Pet:</b><field name="product_id" attrs="{'invisible': [('product_id', '=', False)]}"/> <br/> </span>
-                        <span><b>Home:</b><field name="home_id" attrs="{'invisible': ['|',('product_id', '=', False), ('home_id', '=', False)]}"/><br/> </span>
-                        <span><b>Veterinay:</b><field name="veterinary_id" attrs="{'invisible': ['|',('product_id', '=', False), ('veterinary_id', '=', False)]}"/><br/> </span>
-                        <span><b>Volunteer:</b><field name="volunteer_id" attrs="{'invisible': ['|',('product_id', '=', False), ('volunteer_id', '=', False)]}"/><br/> </span>
-                    </div>
-                    <div t-if="record.product_image.value">
-                        <field name="product_image" widget="image"/>
-                    </div>
-                </div>
-            </data>
-        </field>
-        <field name="field_parent" eval="False"/>
-        <field name="groups_id" eval="[(6, 0, [])]"/>
         <field name="inherit_id" ref="project.view_task_kanban"/>
-        <field name="key" eval="False"/>
-        <field name="mode">extension</field>
         <field name="priority">99</field>
-        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@t-name='card']//field[@name='date_deadline']" position="before">
+                <div t-if="record.product_id.raw_value">
+                    <div><b>Pet: </b><field name="product_id"/></div>
+                    <div t-if="record.home_id.raw_value"><b>Home: </b><field name="home_id"/></div>
+                    <div t-if="record.veterinary_id.raw_value"><b>Veterinary: </b><field name="veterinary_id"/></div>
+                    <div t-if="record.volunteer_id.raw_value"><b>Volunteer: </b><field name="volunteer_id"/></div>
+                    <field name="product_image" widget="image" invisible="not product_image"/>
+                </div>
+            </xpath>
+        </field>
     </record>
-
 
     <record id="project_task_pet_calendar_inh" model="ir.ui.view">
         <field name="name">Project Task Pet Calendar Inherited</field>
         <field name="model">project.task</field>
-        <field name="active" eval="True"/>
-        <field name="arch" type="xml">
-            <data>
-                <xpath expr="//calendar" position="attributes">
-                    <attribute name="scales">day,week,month,year</attribute>
-                </xpath>
-            </data>
-        </field>
-        <field name="field_parent" eval="False"/>
-        <field name="groups_id" eval="[(6, 0, [])]"/>
         <field name="inherit_id" ref="project.view_task_calendar"/>
-        <field name="key" eval="False"/>
-        <field name="mode">extension</field>
         <field name="priority">99</field>
-        <field name="type">calendar</field>
+        <field name="arch" type="xml">
+            <xpath expr="//calendar" position="attributes">
+                <attribute name="scales">day,week,month,year</attribute>
+            </xpath>
+        </field>
     </record>
 
 </odoo>

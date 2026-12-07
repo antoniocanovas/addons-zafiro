@@ -4,21 +4,20 @@
     <record id="product_shelter_pet_images_form" model="ir.ui.view">
         <field name="name">Product Shelter Pet Images</field>
         <field name="model">product.product</field>
-        <field name="type">form</field>
         <field name="inherit_id" ref="shelter_pet.shelter_product_pet_form_view"/>
         <field name="priority">80</field>
         <field name="arch" type="xml">
             <data><!-- add state field in header -->
                 <div name="button_box" position="inside">
-                    <field name="is_published" widget="website_redirect_button" attrs="{'invisible': [('sale_ok','=',False)]}"/>
+                    <field name="is_published" widget="website_redirect_button" invisible="not sale_ok"/>
                 </div>
                 <xpath expr="//page[@name='pet_process']" position="after">
                     <page string="eCommerce">
                         <group name="upsell" string="Upsell">
-                            <field name="accessory_product_ids" widget="many2many_tags" attrs="{'invisible': [('sale_ok','=',False)]}" placeholder="Suggested accessories in the eCommerce cart"/>
-                            <field name="alternative_product_ids" widget="many2many_tags" domain="[('id', '!=', active_id), '|', ('company_id', '=', company_id), ('company_id', '=', False)]" attrs="{'invisible': [('sale_ok','=',False)]}" placeholder="Displayed in bottom of product pages"/>
+                            <field name="accessory_product_ids" widget="many2many_tags" invisible="not sale_ok" placeholder="Suggested accessories in the eCommerce cart"/>
+                            <field name="alternative_product_ids" widget="many2many_tags" domain="[('id', '!=', product_tmpl_id), '|', ('company_id', '=', company_id), ('company_id', '=', False)]" invisible="not sale_ok" placeholder="Displayed in bottom of product pages"/>
                         </group>
-                        <group string="eCommerce Shop" name="shop" attrs="{'invisible': [('sale_ok','=',False)]}">
+                        <group string="eCommerce Shop" name="shop" invisible="not sale_ok">
                             <field name="website_url" invisible="1"/>
                             <field name="website_id" options="{'no_create': True}" groups="website.group_multi_website"/>
                             <field name="hide_cart"/>
@@ -29,7 +28,7 @@
                     </page>
                 </xpath>
                 <xpath expr="//group[@name='internal_notes']" position="after">
-                    <group name="product_template_images" string="Extra Product Media" attrs="{'invisible': [('sale_ok','=',False)]}"/>
+                    <group name="product_template_images" string="Extra Product Media" invisible="not sale_ok"/>
                     <field name="product_template_image_ids" class="o_website_sale_image_list" context="{'default_name': name}" mode="kanban" add-label="Add a Media" nolabel="1"/>
                 </xpath>
             </data>

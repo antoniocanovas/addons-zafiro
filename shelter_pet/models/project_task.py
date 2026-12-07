@@ -19,10 +19,14 @@ class ProjectTask(models.Model):
 
     @api.depends('project_id.type_id')
     def _get_project_type_char(self):
-        type_char = ""
-        if self.project_id.type_id.id == self.company_id.veterinary_type_id.id: type_char = 'veterinary'
-        if self.project_id.type_id.id == self.company_id.network_type_id.id:    type_char = 'network'
-        if self.project_id.type_id.id == self.company_id.management_type_id.id: type_char = 'management'
-        self.project_type = type_char
+        for record in self:
+            project_type = record.project_id.type_id
+            company = record.company_id or self.env.company
+            type_char = ""
+            if project_type:
+                if project_type == company.veterinary_type_id: type_char = 'veterinary'
+                if project_type == company.network_type_id:    type_char = 'network'
+                if project_type == company.management_type_id: type_char = 'management'
+            record.project_type = type_char
     project_type    = fields.Char('Project type', store=True, compute='_get_project_type_char')
 

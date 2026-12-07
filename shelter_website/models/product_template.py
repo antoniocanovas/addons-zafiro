@@ -9,14 +9,11 @@ class ProductTemplate(models.Model):
         help="Hide 'Add to Cart' on the website and show 'Contact Us' instead.",
     )
 
-    def _get_combination_info(self, combination=False, product_id=False, add_qty=1, pricelist=False,
-                              parent_combination=False, only_template=False):
+    def _get_additionnal_combination_info(self, product_or_template, quantity, uom, date, website):
         # Reuse the native "prevent zero price sale" flow (templates + JS) for products with hide_cart
-        info = super()._get_combination_info(
-            combination=combination, product_id=product_id, add_qty=add_qty, pricelist=pricelist,
-            parent_combination=parent_combination, only_template=only_template)
-        if self.hide_cart and self.env.context.get('website_id'):
-            info['prevent_zero_price_sale'] = True
+        info = super()._get_additionnal_combination_info(product_or_template, quantity, uom, date, website)
+        if product_or_template.hide_cart:
+            info.update(prevent_zero_price_sale=True, compare_list_price=0, has_discounted_price=False)
         return info
 
     def _website_show_quick_add(self):

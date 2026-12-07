@@ -1,6 +1,6 @@
 {
     'name': 'Shelter Pets',
-    'version': '16.0.0.1',
+    'version': '19.0.1.0.0',
     'category': 'Product',
     'description': u"""
 Base module for Pets as Odoo Products.
@@ -25,9 +25,9 @@ Base module for Pets as Odoo Products.
         "views/res_company_views.xml",
         "views/res_users_views.xml",
         "data/partner_type.xml",
-        "data/automatic_actions.xml",
         "views/menu_views.xml",
     ],
+    'license': 'AGPL-3',
     'installable':True,
     'application':False,
 }

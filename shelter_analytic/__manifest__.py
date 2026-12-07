@@ -1,6 +1,6 @@
 {
     'name': 'Shelter Analytic',
-    'version': '16.0.1.0.0',
+    'version': '19.0.1.0.0',
     'category': '',
     'description': u"""
 Shelter pet analytic
@@ -14,5 +14,6 @@ Shelter pet analytic
         'views/product_views.xml',
         'views/res_company_views.xml',
     ],
+    'license': 'AGPL-3',
     'installable': True,
 }

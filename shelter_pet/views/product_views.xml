@@ -4,25 +4,26 @@
     <record id="product_template_pet_form_inh" model="ir.ui.view">
         <field name="name">Product Template Shelter PET</field>
         <field name="model">product.template</field>
-        <field name="type">form</field>
         <field name="inherit_id" ref="product.product_template_form_view"/>
         <field name="arch" type="xml">
-            <xpath expr="//form/header" position="inside">
-                <field name="stage_id" widget="statusbar" options="{'clickable': '1'}" attrs="{'invisible': [('pet_ok', '=', False)]}"/>
+            <xpath expr="//form/sheet" position="before">
+                <header invisible="not pet_ok">
+                    <field name="stage_id" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
             </xpath>
-            <xpath expr="//form/sheet/div[2]" position="after">
-                <group name="pet_origin_group" attrs="{'invisible':[('pet_ok','=',False)]}">
+            <div name="options" position="after">
+                <group name="pet_origin_group" invisible="not pet_ok">
                     <field name="pet_origin"/>
                 </group>
-            </xpath>
-            <xpath expr="//div[@name='options']" position="inside">
-                <span class="d-inline-block">
+            </div>
+            <div name="options" position="inside">
+                <span class="d-inline-flex">
                     <field name="pet_ok"/>
                     <label for="pet_ok"/>
                 </span>
-            </xpath>
+            </div>
             <xpath expr="//page[@name='general_information']" position="before">
-                <page name="product_pet" string="Pet" attrs="{'invisible':[('pet_ok','=',False)]}">
+                <page name="product_pet" string="Pet" invisible="not pet_ok">
                     <group>
                         <group>
                             <field name="home_id" domain="[('type_char','ilike','home')]"/>
@@ -36,12 +37,12 @@
                         </group>
                         <group>
                             <field name="volunteer_id" domain="[('type_char','ilike','volunteer')]"/>
-                            <field name="rescuer_id" optional="hide"/>
+                            <field name="rescuer_id"/>
                             <field name="veterinary_id" domain="[('type_char','ilike','veterinary')]"/>
                             <field name="pet_vaccine"/>
                             <field name="pet_castration"/>
-                            <field name="default_code" optional="show"/>
-                            <field name="barcode" optional="hide"/>
+                            <field name="default_code"/>
+                            <field name="barcode"/>
                             <field name="date_start"/>
                             <field name="date_finish"/>
                             <field name="pet_behaviour"/>
@@ -55,11 +56,10 @@
     <record id="product_only_template_pet_form_inh" model="ir.ui.view">
         <field name="name">Product Only Template Shelter PET</field>
         <field name="model">product.template</field>
-        <field name="type">form</field>
         <field name="inherit_id" ref="product.product_template_only_form_view"/>
         <field name="arch" type="xml">
             <xpath expr="//page[@name='general_information']" position="before">
-                <page name="pet_task_lead" string="Tasks / Leads" attrs="{'invisible':[('pet_ok','=',False)]}">
+                <page name="pet_task_lead" string="Tasks / Leads" invisible="not pet_ok">
                     <field name="task_pt_ids" nolabel="1" colspan="2" readonly="True"/>
                 </page>
             </xpath>
@@ -69,15 +69,14 @@
     <record id="product_only_product_pet_form_inh" model="ir.ui.view">
         <field name="name">Product Only Product Shelter PET</field>
         <field name="model">product.product</field>
-        <field name="type">form</field>
         <field name="inherit_id" ref="product.product_normal_form_view"/>
         <field name="arch" type="xml">
             <xpath expr="//page[@name='general_information']" position="before">
-                <page name="pet_task_lead" string="Tasks / Leads" attrs="{'invisible':[('pet_ok','=',False)]}">
+                <page name="pet_task_lead" string="Tasks / Leads" invisible="not pet_ok">
                     <div name="pet_process_pp">
                         <field name="task_pp_ids"
-                               context="{'default_product_id':id, 'default_volunteer_id':volunteer_id,
-                           'default_home_id':home_id, 'form_view_ref': 'project.view_task_form2'}"/>
+                               context="{'default_product_id': id, 'default_volunteer_id': volunteer_id,
+                                         'default_home_id': home_id, 'form_view_ref': 'project.view_task_form2'}"/>
                     </div>
                 </page>
             </xpath>
@@ -87,10 +86,9 @@
     <record id="product_template_pet_search_inh" model="ir.ui.view">
         <field name="name">product template shelter search inh PET</field>
         <field name="model">product.template</field>
-        <field name="type">search</field>
         <field name="inherit_id" ref="product.product_template_search_view"/>
         <field name="arch" type="xml">
-            <filter name="type" position="before">
+            <filter name="group_by_categ_id" position="after">
                 <filter string="Stage" name="stage_pt_id" context="{'group_by':'stage_id'}"/>
             </filter>
         </field>
@@ -99,10 +97,9 @@
     <record id="product_product_pet_search_inh" model="ir.ui.view">
         <field name="name">product product shelter search inh PET</field>
         <field name="model">product.product</field>
-        <field name="type">search</field>
         <field name="inherit_id" ref="product.product_search_form_view"/>
         <field name="arch" type="xml">
-            <filter name="type" position="before">
+            <filter name="group_by_categ_id" position="after">
                 <filter string="Stage PP" name="stage_pp_id" context="{'group_by':'stage_pp_id'}" invisible="1"/>
             </filter>
         </field>
@@ -112,7 +109,6 @@
     <record id="shelter_product_pet_search_view" model="ir.ui.view">
         <field name="name">shelter.product.pet.search.inh</field>
         <field name="model">product.product</field>
-        <field name="inherit_id" eval="False"/>
         <field name="arch" type="xml">
             <search string="Product Pet">
                 <field name="name" string="Product" filter_domain="['|', '|', ('default_code', 'ilike', self),('name', 'ilike', self), ('barcode', 'ilike', self)]"/>
@@ -127,19 +123,19 @@
                 <filter string="Can be Sold" name="filter_to_sell" domain="[('sale_ok','=',True)]"/>
                 <filter string="Not yet" name="filter_dont_sell" domain="[('sale_ok', '=', False)]"/>
                 <separator/>
-                <filter string="Favorites" name="favorites" domain="[('priority','=','1')]"/>
+                <filter string="Favorites" name="favorites" domain="[('is_favorite', '=', True)]"/>
                 <separator/>
                 <filter string="Warnings" name="activities_exception" domain="[('activity_exception_decoration', '!=', False)]"/>
                 <separator/>
                 <filter string="Archived" name="inactive" domain="[('active','=',False)]"/>
-                <group expand="1" string="Group By">
+                <group>
                     <filter string="Product Category" name="categ_id" context="{'group_by':'categ_id'}"/>
                     <filter string="Stage" name="stage" context="{'group_by':'stage_id'}"/>
-                    <filter string="Responsible" name="type" context="{'group_by':'responsible_id'}"/>
-                    <filter string="Volunteer" name="type" context="{'group_by':'volunteer_id'}"/>
-                    <filter string="Veterinary" name="type" context="{'group_by':'veterinary_id'}"/>
-                    <filter string="Rescuer" name="type" context="{'group_by':'rescuer_id'}"/>
-                    <filter string="Sex" name="type" context="{'group_by':'sex'}"/>
+                    <filter string="Responsible" name="groupby_responsible" context="{'group_by':'responsible_id'}"/>
+                    <filter string="Volunteer" name="groupby_volunteer" context="{'group_by':'volunteer_id'}"/>
+                    <filter string="Veterinary" name="groupby_veterinary" context="{'group_by':'veterinary_id'}"/>
+                    <filter string="Rescuer" name="groupby_rescuer" context="{'group_by':'rescuer_id'}"/>
+                    <filter string="Sex" name="groupby_sex" context="{'group_by':'sex'}"/>
                 </group>
             </search>
         </field>
@@ -150,87 +146,36 @@
         <field name="name">Shelter Product Pet Kanban</field>
         <field name="model">product.product</field>
         <field name="priority">99</field>
-        <field name="type">kanban</field>
         <field name="arch" type="xml">
             <kanban default_group_by="stage_pp_id" class="o_kanban_small_column" sample="1" quick_create="false">
-
-                <field name="id"/>
-                <field name="detailed_type"/>
                 <field name="product_variant_count"/>
-                <field name="currency_id"/>
-                <field name="activity_state"/>
-                <field name="list_price"/>
-                <field name="pet_color"/>
-                <field name="responsible_id"/>
-                <field name="veterinary_id"/>
-                <field name="volunteer_id"/>
-                <field name="image_1920"/>
                 <field name="stage_pp_id" options="{'group_by_tooltip': {'code': 'code'}}"/>
-                <field name="active"/>
-                <field name="categ_id"/>
                 <progressbar field="activity_state" colors="{&quot;planned&quot;: &quot;success&quot;, &quot;today&quot;: &quot;warning&quot;, &quot;overdue&quot;: &quot;danger&quot;}"/>
                 <templates>
-                    <t t-name="kanban-box">
-                        <div class="oe_kanban_card oe_kanban_global_click">
-                            <div class="oe_kanban_details">
-                                <div class="o_kanban_record_top mb-0">
-                                    <div class="o_kanban_record_headings">
-                                        <strong class="o_kanban_record_title">
-                                            <field name="name"/>
-                                        </strong>
-                                        <br/>
-                                        <strong class="o_kanban_record_title">
-                                            <field name="categ_id"/>
-                                        </strong>
-                                        <br/>
-                                    </div>
-                                    <field name="priority" widget="priority"/>
-                                </div>
-                                <t t-if="record.default_code.value">[<field name="default_code"/>]</t>
-                                <div t-if="record.product_variant_count.value &gt; 1" groups="product.group_product_variant">
-                                    <strong>
-                                        <t t-esc="record.product_variant_count.value"/> Variants
-                                    </strong>
-                                </div>
-                                <div t-if="record.image_1920">
-                                    <field name="image_1920" widget="image"/>
-                                </div>
+                    <t t-name="card" class="flex-row">
+                        <main class="pe-2">
+                            <div class="d-flex mb-1">
+                                <field name="name" class="fw-bold fs-5"/>
+                                <field name="is_favorite" widget="boolean_favorite" nolabel="1" class="ms-auto"/>
                             </div>
-                            <div class="o_kanban_record_body">
-                                <div class="oe_kanban_bottom_right">
-                                    <div t-if="record.home_id.value">
-                                        <span><b>Home: </b><field name="home_id"/><br/> </span>
-                                    </div>
-                                    <div t-if="record.veterinary_id.value">
-                                        <span><b>Veterinay: </b><field name="veterinary_id"/><br/> </span>
-                                    </div>
-                                    <div t-if="record.volunteer_id.value">
-                                        <span><b>Volunteer: </b><field name="volunteer_id"/><br/> </span>
-                                    </div>
-                                    <div t-if="record.sex.value">
-                                        <span><b>Sex: </b><field name="sex"/><br/> </span>
-                                    </div>
-                                    <div t-if="record.birthdate.value">
-                                        <span><b>birthdate: </b><field name="birthdate"/><br/> </span>
-                                    </div>
-                                    <div t-if="record.default_code.value">
-                                        <span><b>Exp: </b><field name="default_code"/><br/> </span>
-                                    </div>
-                                </div>
+                            <field name="categ_id" class="fw-bold"/>
+                            <span t-if="record.default_code.raw_value">[<field name="default_code"/>]</span>
+                            <div t-if="record.product_variant_count.raw_value &gt; 1" groups="product.group_product_variant">
+                                <strong><t t-out="record.product_variant_count.value"/> Variants</strong>
                             </div>
-                            <div class="oe_kanban_footer">
-                                <div class="o_kanban_record_bottom">
-                                    <div class="oe_kanban_bottom_left">
-                                        <!--                 <field name="priority" widget="priority" groups="base.group_user"/> -->
-                                        <field name="activity_ids" widget="kanban_activity"/>
-                                    </div>
-                                    <div class="oe_kanban_bottom_right">
-                                        <field name="responsible_id" widget="many2one_avatar_user"/>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="clearfix"/>
-                        </div>
+                            <div t-if="record.home_id.raw_value"><b>Home: </b><field name="home_id"/></div>
+                            <div t-if="record.veterinary_id.raw_value"><b>Veterinary: </b><field name="veterinary_id"/></div>
+                            <div t-if="record.volunteer_id.raw_value"><b>Volunteer: </b><field name="volunteer_id"/></div>
+                            <div t-if="record.sex.raw_value"><b>Sex: </b><field name="sex"/></div>
+                            <div t-if="record.birthdate.raw_value"><b>Birthdate: </b><field name="birthdate"/></div>
+                            <footer class="pt-1">
+                                <field name="activity_ids" widget="kanban_activity"/>
+                                <field name="responsible_id" widget="many2one_avatar_user" class="ms-auto"/>
+                            </footer>
+                        </main>
+                        <aside t-if="record.image_1920.raw_value">
+                            <field name="image_1920" widget="image" options="{'preview_image': 'image_128', 'img_class': 'o_image_64_contain'}"/>
+                        </aside>
                     </t>
                 </templates>
             </kanban>
@@ -238,21 +183,19 @@
     </record>
 
     <record id="shelter_product_pet_tree_view" model="ir.ui.view">
-        <field name="name">Shelter Product Pet Tree</field>
+        <field name="name">Shelter Product Pet List</field>
         <field name="model">product.product</field>
         <field name="priority">99</field>
-        <field name="type">tree</field>
         <field name="arch" type="xml">
-            <tree string="Pets" multi_edit="True" default_order="stage_tree_sequence, id"
-                  decoration-muted = "stage_code == 'external'"
-                  decoration-it   = "stage_code == 'ceproamur'"
-                  decoration-primary = "stage_code == 'new'"
-                  decoration-success = "stage_code == 'available'"
-                  decoration-bf = "stage_code == 'reserved'"
-                  decoration-info = "stage_code == 'preadoption'"
-                  decoration-warning = "stage_code == 'done'"
-                  decoration-danger   = "stage_code == 'decesased'"
-            >
+            <list string="Pets" multi_edit="True" default_order="stage_tree_sequence, id"
+                  decoration-muted="stage_code == 'external'"
+                  decoration-it="stage_code == 'ceproamur'"
+                  decoration-primary="stage_code == 'new'"
+                  decoration-success="stage_code == 'available'"
+                  decoration-bf="stage_code == 'reserved'"
+                  decoration-info="stage_code == 'preadoption'"
+                  decoration-warning="stage_code == 'done'"
+                  decoration-danger="stage_code == 'deceased'">
                 <field name="name"/>
                 <field name="categ_id"/>
                 <field name="responsible_id" widget="many2one_avatar_user"/>
@@ -269,16 +212,14 @@
                 <field name="birthdate" optional="show"/>
                 <field name="pet_color" optional="hide"/>
                 <field name="hair" optional="hide"/>
-                <field name="default_code" optional="show"/>
                 <field name="date_start" optional="hide"/>
                 <field name="date_finish" optional="hide"/>
                 <field name="create_date" optional="hide"/>
                 <field name="write_date" optional="hide"/>
                 <field name="stage_id"/>
-                <field name="detailed_type" invisible="1"/>
-                <field name="stage_code" invisible="1"/>
-                <field name="stage_tree_sequence" invisible="1"/>
-            </tree>
+                <field name="stage_code" column_invisible="1"/>
+                <field name="stage_tree_sequence" column_invisible="1"/>
+            </list>
         </field>
     </record>
 
@@ -286,61 +227,40 @@
         <field name="name">Shelter Product Pet Form</field>
         <field name="model">product.product</field>
         <field name="priority">99</field>
-        <field name="type">form</field>
         <field name="arch" type="xml">
             <form string="Product">
                 <header>
-                    <button string="Print Labels" type="object" name="action_open_label_layout" attrs="{'invisible': [('detailed_type', '==', 'service')]}"/>
-                    <field name="stage_pp_id" widget="statusbar" options="{'clickable': '1'}" attrs="{'invisible': [('pet_ok', '=', False)]}"/>
+                    <button string="Print Labels" type="object" name="action_open_label_layout" invisible="type == 'service'"/>
+                    <field name="stage_pp_id" widget="statusbar" options="{'clickable': '1'}" invisible="not pet_ok"/>
                 </header>
                 <sheet name="product_pet_form">
                     <field name="product_variant_count" invisible="1"/>
                     <field name="is_product_variant" invisible="1"/>
-                    <field name="attribute_line_ids" invisible="1"/>
                     <field name="type" invisible="1"/>
                     <field name="company_id" invisible="1"/>
-                    <div class="oe_button_box" name="button_box">
-                        <button class="oe_stat_button" name="open_pricelist_rules" icon="fa-list-ul" groups="product.group_product_pricelist" type="object">
-                            <div class="o_field_widget o_stat_info">
-                                <span class="o_stat_value">
-                                    <field name="pricelist_item_count"/>
-                                </span>
-                                <span attrs="{'invisible': [('pricelist_item_count', '=', 1)]}">
-                                    Extra Prices
-                                </span>
-                                <span attrs="{'invisible': [('pricelist_item_count', '!=', 1)]}">
-                                    Extra Price
-                                </span>
-                            </div>
-                        </button>
-                    </div>
-                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" attrs="{'invisible': [('active', '=', True)]}"/>
-                    <field name="id" invisible="True"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_button_box" name="button_box"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
                     <div class="oe_title">
                         <label for="name" string="Product Name"/>
                         <h1>
                             <div class="d-flex">
-                                <field name="priority" widget="priority" class="me-3"/>
+                                <field name="is_favorite" widget="boolean_favorite" nolabel="1" class="me-3"/>
                                 <field class="text-break" name="name" placeholder="e.g. Cheese Burger"/>
                             </div>
                         </h1>
-                        <group name="pet_origin_group" attrs="{'invisible':[('pet_ok','=',False)]}">
+                        <group name="pet_origin_group" invisible="not pet_ok">
                             <field name="pet_origin"/>
                         </group>
                     </div>
-                    <style>
-                        div[name="options"] .o_field_boolean &gt; div {
-                        margin-left: 10px;
-                        margin-right: 0px;
-                        }
-                    </style>
                     <div name="options">
-                        <span class="d-inline-block">
+                        <span class="d-inline-flex">
                             <field name="sale_ok"/>
                             <label for="sale_ok"/>
                         </span>
-                        <span class="d-inline-block">
+                        <span class="d-inline-flex">
                             <field name="pet_ok"/>
                             <label for="pet_ok"/>
                         </span>
@@ -348,7 +268,7 @@
                     <group>
                         <group>
                             <field name="responsible_id" widget="many2one_avatar_user"/>
-                            <field name="volunteer_id" optional="hide" domain="[('type_char','ilike','volunteer')]"/>
+                            <field name="volunteer_id" domain="[('type_char','ilike','volunteer')]"/>
                             <field name="rescuer_id"/>
                         </group>
                         <group>
@@ -358,7 +278,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page name="product_pet" string="Pet" attrs="{'invisible':[('pet_ok','=',False)]}">
+                        <page name="product_pet" string="Pet" invisible="not pet_ok">
                             <group>
                                 <group>
                                     <field name="categ_id"/>
@@ -373,8 +293,8 @@
                                     <field name="veterinary_id" domain="[('type_char','ilike','veterinary')]"/>
                                     <field name="pet_vaccine"/>
                                     <field name="pet_castration"/>
-                                    <field name="default_code" optional="show"/>
-                                    <field name="barcode" optional="hide"/>
+                                    <field name="default_code"/>
+                                    <field name="barcode"/>
                                     <field name="date_start"/>
                                     <field name="date_finish"/>
                                     <field name="pet_behaviour"/>
@@ -391,40 +311,26 @@
                             <div name="pet_process">
                                 <group name="pet_tasks" string="Tasks">
                                     <field name="task_pp_ids" nolabel="1" colspan="2"
-                                           context="{'default_product_id':id, 'default_volunteer_id':volunteer_id,
-                                       'default_home_id':home_id, 'form_view_ref': 'project.view_task_form2'}">
-                                        <tree multi_edit="1" sample="1" js_class="project_task_list">
-                                            <field name="message_needaction" invisible="1" readonly="1"/>
-                                            <field name="is_closed" invisible="1"/>
-                                            <field name="sequence" invisible="1" readonly="1"/>
-                                            <field name="allow_milestones" invisible="1"/>
+                                           context="{'default_product_id': id, 'default_volunteer_id': volunteer_id,
+                                                     'default_home_id': home_id, 'form_view_ref': 'project.view_task_form2'}">
+                                        <list>
                                             <field name="priority" widget="priority" optional="show" nolabel="1"/>
                                             <field name="id" optional="hide"/>
-                                            <field name="child_text" invisible="1"/>
-                                            <field name="allow_subtasks" invisible="1"/>
-                                            <field name="name" widget="name_with_subtask_count"/>
-                                            <field name="project_id" widget="project_private_task" optional="show" readonly="1" options="{'no_open': 1}"/>
-                                            <field name="milestone_id" attrs="{'invisible': [('allow_milestones', '=', False)]}" context="{'default_project_id': project_id}" groups="project.group_project_milestone"/>
+                                            <field name="name"/>
+                                            <field name="project_id" optional="show" readonly="1" options="{'no_open': 1}"/>
                                             <field name="partner_id" optional="hide"/>
-                                            <field name="parent_id" optional="hide" attrs="{'invisible': [('allow_subtasks', '=', False)]}" groups="base.group_no_one"/>
-                                            <field name="user_ids" optional="show" widget="many2many_avatar_user" domain="[('share', '=', False), ('active', '=', True)]" options="{&quot;no_quick_create&quot;: True}"/>
+                                            <field name="user_ids" optional="show" widget="many2many_avatar_user" domain="[('share', '=', False), ('active', '=', True)]" options="{'no_quick_create': True}"/>
                                             <field name="company_id" groups="base.group_multi_company" optional="hide" readonly="True"/>
-                                            <field name="company_id" invisible="1"/>
                                             <field name="home_id" optional="show"/>
                                             <field name="veterinary_id" optional="hide"/>
                                             <field name="volunteer_id" optional="hide"/>
                                             <field name="activity_ids" string="Next Activity" widget="list_activity" optional="show"/>
-                                            <field name="date_deadline" optional="hide" widget="remaining_days" attrs="{'invisible': [('is_closed', '=', True)]}"/>
-                                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="show" context="{'project_id': project_id}"/>
-                                            <field name="rating_active" invisible="1"/>
-                                            <field name="rating_last_text" string="Rating" decoration-danger="rating_last_text == 'ko'" decoration-warning="rating_last_text == 'ok'" decoration-success="rating_last_text == 'top'" attrs="{'invisible': ['|', ('rating_active', '=', False), ('rating_last_text', '=', 'none')]}" class="fw-bold" widget="badge" optional="hide" groups="project.group_project_rating"/>
-                                            <field name="legend_normal" invisible="1"/>
-                                            <field name="legend_done" invisible="1"/>
-                                            <field name="legend_blocked" invisible="1"/>
-                                            <field name="kanban_state" widget="state_selection" optional="hide" options="{'hide_label': True}" nolabel="1" required="0"/>
-                                            <field name="stage_id" invisible="context.get('set_visible',False)" optional="show" readonly="not context.get('default_project_id')"/>
-                                            <field name="recurrence_id" invisible="1"/>
-                                        </tree>
+                                            <field name="date_deadline" optional="hide" widget="remaining_days" invisible="is_closed"/>
+                                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
+                                            <field name="state" widget="project_task_state_selection" optional="hide" nolabel="1"/>
+                                            <field name="stage_id" optional="show"/>
+                                            <field name="is_closed" column_invisible="1"/>
+                                        </list>
                                     </field>
                                 </group>
                             </div>
@@ -442,21 +348,11 @@
                             </group>
                             <group name="accounting" groups="account.group_account_readonly,account.group_account_invoice"/>
                         </page>
-                        <field name="detailed_type" invisible="1"/>
-                        <field name="active" invisible="1"/>
-                        <field name="detailed_type" invisible="1"/>
-                        <field name="company_id" invisible="1"/>
-                        <field name="currency_id" invisible="1"/>
                     </notebook>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
-
 
 </odoo>

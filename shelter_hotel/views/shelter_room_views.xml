@@ -8,20 +8,18 @@
         <field name="binding_type">action</field>
         <field name="context">{'default_search_available':1,'search_default_room_id': active_id,'default_room_id': active_id}</field>
         <field name="domain">[('room_id', '=',active_id)]</field>
-        <field name="groups_id" eval="[(6, 0, [])]"/>
         <field name="help"><![CDATA[<p> Room Reservations </p>]]></field>
         <field name="limit">80</field>
         <field name="name">Reservations</field>
         <field name="res_model">shelter.reservation</field>
         <field name="target">current</field>
         <field name="type">ir.actions.act_window</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
     </record>
 
     <record id="shelter_room_form" model="ir.ui.view">
         <field name="name">Shelter Room Form</field>
         <field name="model">shelter.room</field>
-        <field name="type">form</field>
         <field name="inherit_id" eval="False"/>
         <field name="priority">16</field>
         <field name="arch" type="xml">
@@ -50,7 +48,6 @@
                             <field name="state_id"/>
                             <field name="country_id"/>
                             <field name="phone"/>
-                            <field name="mobile"/>
                         </group>
                     </group>
                     <group string="Notes">
@@ -58,9 +55,9 @@
                     </group>
                     <group string="Reservations">
                         <field name="reservation_ids" nolabel="1" colspan="2">
-                            <tree default_order="done">
-                                <field name="name" invisible="1"/>
-                                <field name="room_id" invisible="1"/>
+                            <list default_order="done">
+                                <field name="name" column_invisible="1"/>
+                                <field name="room_id" column_invisible="1"/>
                                 <field name="type"/>
                                 <field name="pet_id"/>
                                 <field name="home_id" optional="hide"/>
@@ -68,15 +65,11 @@
                                 <field name="date_begin"/>
                                 <field name="date_end"/>
                                 <field name="done" widget="boolean_toggle"/>
-                            </tree>
+                            </list>
                         </field>
                     </group>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids" options="{'post_refresh':True}" groups="base.group_user"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -84,10 +77,9 @@
     <record id="shelter_room_tree" model="ir.ui.view">
         <field name="name">Shelter Room Tree</field>
         <field name="model">shelter.room</field>
-        <field name="type">tree</field>
         <field name="arch" type="xml">
-            <tree name="shelter_room">
-                <field name="name" invisible="1"/>
+            <list name="shelter_room">
+                <field name="name" column_invisible="1"/>
                 <field name="home_id"/>
                 <field name="type"/>
                 <field name="location_id" optional="hide"/>
@@ -95,32 +87,30 @@
                 <field name="state_id" optional="hide"/>
                 <field name="country_id" optional="hide"/>
                 <field name="phone" optional="hide"/>
-                <field name="mobile" optional="hide"/>
                 <field name="shelter_note" optional="show"/>
                 <field name="date_begin"/>
                 <field name="date_end"/>
                 <field name="available"/>
                 <field name="active" widget="boolean_toggle"/>
-                <field name="reservation_ids" invisible="1"/>
-            </tree>
+                <field name="reservation_ids" column_invisible="1"/>
+            </list>
         </field>
     </record>
 
     <record id="shelter_room_default_search" model="ir.ui.view">
         <field name="name">shelter.room.search.view</field>
         <field name="model">shelter.room</field>
-        <field name="type">search</field>
         <field name="inherit_id" eval="False"/>
         <field name="arch" type="xml">
             <search string="Search Rooms">
-                <field name="name" filter_domain="[('name', 'ilike', self)"/>
+                <field name="name" filter_domain="[('name', 'ilike', self)]"/>
                 <field name="home_id"/>
                 <field name="type"/>
-                <field name="location_id" optional="hide"/>
-                <field name="city" optional="show"/>
-                <field name="state_id" optional="hide"/>
-                <field name="country_id" optional="hide"/>
-                <field name="shelter_note" optional="show"/>
+                <field name="location_id"/>
+                <field name="city"/>
+                <field name="state_id"/>
+                <field name="country_id"/>
+                <field name="shelter_note"/>
                 <field name="date_begin"/>
                 <field name="date_end"/>
                 <separator/>
@@ -135,7 +125,7 @@
                 <filter string="Begin Date" name="date_begin" date="date_begin"/>
                 <filter string="End Date" name="date_end" date="date_end"/>
                 <separator/>
-                <group expand="0" string="Group By" colspan="16">
+                <group>
                     <filter string="Home" name="home" context="{'group_by':'home_id'}"/>
                     <filter string="Allowed pet type" name="pet_type" context="{'group_by':'type'}"/>
                 </group>

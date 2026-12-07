@@ -1,6 +1,6 @@
 {
     'name': 'CRM Website',
-    'version': '16.0.1.1.0',
+    'version': '19.0.1.0.0',
     'category': '',
     'description': u"""
 Website and eCommerce devs
@@ -13,5 +13,6 @@ Website and eCommerce devs
     'data': [
         'views/product_views.xml',
     ],
+    'license': 'AGPL-3',
     'installable': True,
 }

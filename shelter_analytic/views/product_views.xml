@@ -4,20 +4,25 @@
     <record id="product_shelter_pet_analytic_form" model="ir.ui.view">
         <field name="name">Product Shelter Pet Analytic</field>
         <field name="model">product.product</field>
-        <field name="type">form</field>
         <field name="inherit_id" ref="shelter_pet.shelter_product_pet_form_view"/>
         <field name="priority">99</field>
         <field name="arch" type="xml">
-            <data>
-                <field name="property_account_income_id" position="after">
-                    <field name="income_analytic_account_id" groups="account.group_account_readonly"/>
-                </field>
-                <field name="property_account_expense_id" position="after">
-                    <field name="expense_analytic_account_id" groups="account.group_account_readonly"/>
-                </field>
-            </data>
+            <group name="properties" position="after">
+                <group name="analytic" string="Analytic" groups="analytic.group_analytic_accounting">
+                    <field name="analytic_distribution_model_ids" nolabel="1" colspan="2"
+                           context="{'default_product_id': id}">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="partner_id" optional="hide"/>
+                            <field name="product_id" column_invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                            <field name="analytic_distribution" widget="analytic_distribution"
+                                   options="{'force_applicability': 'optional', 'disable_save': true}"/>
+                        </list>
+                    </field>
+                </group>
+            </group>
         </field>
     </record>
-
 
 </odoo>

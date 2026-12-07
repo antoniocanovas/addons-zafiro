@@ -7,20 +7,18 @@
         <field name="binding_type">action</field>
         <field name="context">{'search_default_pet_id': active_id,'default_pet_id': active_id}</field>
         <field name="domain">[('pet_id', '=',active_id)]</field>
-        <field name="groups_id" eval="[(6, 0, [])]"/>
         <field name="help"><![CDATA[<p> Home Reservations </p>]]></field>
         <field name="limit">80</field>
         <field name="name">Reservations</field>
         <field name="res_model">shelter.reservation</field>
         <field name="target">current</field>
         <field name="type">ir.actions.act_window</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
     </record>
 
     <record id="product_product_shelter_hotel_inh" model="ir.ui.view">
         <field name="name">product product Shelter hotel</field>
         <field name="model">product.product</field>
-        <field name="type">form</field>
         <field name="inherit_id" ref="product.product_normal_form_view"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
@@ -34,7 +32,6 @@
     <record id="product_pet_shelter_hotel_inh" model="ir.ui.view">
         <field name="name">product Pet Shelter Hotel inh</field>
         <field name="model">product.product</field>
-        <field name="type">form</field>
         <field name="inherit_id" ref="shelter_pet.shelter_product_pet_form_view"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
@@ -53,20 +50,18 @@
         <field name="binding_type">action</field>
         <field name="context">{'search_default_product_tmpl_id': active_id,'default_product_tmpl_id': active_id}</field>
         <field name="domain">[('product_tmpl_id', '=',active_id)]</field>
-        <field name="groups_id" eval="[(6, 0, [])]"/>
         <field name="help"><![CDATA[<p> Home Reservations </p>]]></field>
         <field name="limit">80</field>
         <field name="name">Reservations</field>
         <field name="res_model">shelter.reservation</field>
         <field name="target">current</field>
         <field name="type">ir.actions.act_window</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
     </record>
 
     <record id="product_template_shelter_hotel_inh" model="ir.ui.view">
         <field name="name">product template shelter hotel</field>
         <field name="model">product.template</field>
-        <field name="type">form</field>
         <field name="inherit_id" ref="product.product_template_only_form_view"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">

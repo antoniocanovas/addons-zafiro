@@ -1,6 +1,6 @@
 {
     'name': 'Shelter CRM',
-    'version': '16.0.1.0.0',
+    'version': '19.0.1.0.0',
     'category': '',
     'description': u"""
 Shelter CRM to adopters
@@ -15,5 +15,6 @@ Shelter CRM to adopters
         'security/ir.model.access.csv',
         'views/model_views.xml',
     ],
+    'license': 'AGPL-3',
     'installable': True,
 }

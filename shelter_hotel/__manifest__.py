@@ -1,6 +1,6 @@
 {
     'name': 'Shelter Hotel',
-    'version': '16.0.1.0.0',
+    'version': '19.0.1.0.0',
     'category': '',
     'description': u"""
 Shelter hotel allows set Pet to volunteers home with reservations.
@@ -17,5 +17,6 @@ Shelter hotel allows set Pet to volunteers home with reservations.
         'views/product_views.xml',
         'views/menu_views.xml',
     ],
+    'license': 'AGPL-3',
     'installable': True,
 }

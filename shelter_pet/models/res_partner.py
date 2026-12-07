@@ -21,8 +21,8 @@ class ResPartner(models.Model):
     location_id     = fields.Many2one('stock.location', 'WH Location')
 
     def get_shelter_location(self):
-        company = self.env.user.company_id
-        self.shelter_location_id = company.shelter_location_id.id
+        for record in self:
+            record.shelter_location_id = self.env.company.shelter_location_id
     shelter_location_id = fields.Many2one('stock.location', 'Default parent location', compute='get_shelter_location')
 
     type_ids    = fields.Many2many(string="Collaborations",
@@ -33,16 +33,14 @@ class ResPartner(models.Model):
     )
     @api.depends('type_ids')
     def get_type_char(self):
-        typechar = ""
-        for li in self.type_ids:
-            typechar += li.code
-        self.type_char = typechar
+        for record in self:
+            record.type_char = "".join(record.type_ids.mapped('code'))
     type_char = fields.Char('Collaborations', store=True, compute='get_type_char')
 
     # Tareas (es casa, veterinario, usuario de la tarea o voluntario):
     def get_partner_tasks(self):
-        tasks = self.env['project.task'].search(['|','|',('veterinary_id','=', self.id),
-                                                 ('volunteer_id','=', self.id),
-                                                 ('user_ids.partner_id','=',self.id)])
-        self.task_ids = tasks
-    task_ids = fields.Many2many('project.task', store=False, compute='get_partner_tasks')
+        for record in self:
+            record.shelter_task_ids = self.env['project.task'].search(['|', '|', ('veterinary_id', '=', record.id),
+                                                               ('volunteer_id', '=', record.id),
+                                                               ('user_ids.partner_id', '=', record.id)])
+    shelter_task_ids = fields.Many2many('project.task', string='Shelter tasks', compute='get_partner_tasks')

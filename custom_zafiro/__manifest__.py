@@ -1,6 +1,6 @@
 {
     'name': 'Custom Zafiro',
-    'version': '16.0.1.1.0',
+    'version': '19.0.1.0.0',
     'category': '',
     'description': u"""
 Zafiro particular customizations
@@ -14,5 +14,6 @@ Zafiro particular customizations
         'views/sale_order_views.xml',
         'views/calendar_event_views.xml',
     ],
+    'license': 'AGPL-3',
     'installable': True,
 }

@@ -4,7 +4,6 @@
     <record id="shelter_reservation_calendar" model="ir.ui.view">
         <field name="name">Shelter Reservation Calendar</field>
         <field name="model">shelter.reservation</field>
-        <field name="type">calendar</field>
         <field name="arch" type="xml">
             <calendar date_start="date_begin" date_stop="date_end"
                       mode="month"
@@ -15,7 +14,6 @@
     <record id="shelter_reservation_form" model="ir.ui.view">
         <field name="name">Shelter Reservation Form</field>
         <field name="model">shelter.reservation</field>
-        <field name="type">form</field>
         <field name="inherit_id" eval="False"/>
         <field name="priority">16</field>
         <field name="arch" type="xml">
@@ -43,11 +41,7 @@
                         <field name="comment" nolabel="1" colspan="2"/>
                     </group>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids" options="{'post_refresh':True}" groups="base.group_user"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -55,10 +49,9 @@
     <record id="shelter_reservation_tree" model="ir.ui.view">
         <field name="name">Shelter Reservation Form</field>
         <field name="model">shelter.reservation</field>
-        <field name="type">tree</field>
         <field name="arch" type="xml">
-            <tree name="shelter_reservation" default_order="done, date_begin asc">
-                <field name="name" invisible="1"/>
+            <list name="shelter_reservation" default_order="done, date_begin asc">
+                <field name="name" column_invisible="1"/>
                 <field name="room_id"/>
                 <field name="type"/>
                 <field name="pet_id"/>
@@ -67,7 +60,7 @@
                 <field name="date_begin"/>
                 <field name="date_end"/>
                 <field name="done" widget="boolean_toggle"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -75,7 +68,6 @@
     <record id="shelter_reservation_default_search" model="ir.ui.view">
         <field name="name">shelter.reservation.search.view</field>
         <field name="model">shelter.reservation</field>
-        <field name="type">search</field>
         <field name="inherit_id" eval="False"/>
         <field name="arch" type="xml">
 
@@ -84,7 +76,7 @@
                 <field name="pet_id"/>
                 <field name="home_id"/>
                 <field name="type"/>
-                <field name="location_id" optional="hide"/>
+                <field name="location_id"/>
                 <field name="comment"/>
                 <field name="date_begin"/>
                 <field name="date_end"/>
@@ -97,7 +89,7 @@
                 <filter string="Begin Date" name="date_begin" date="date_begin"/>
                 <filter string="End Date" name="date_end" date="date_end"/>
                 <separator/>
-                <group expand="0" string="Group By" colspan="16">
+                <group>
                     <filter string="Home" name="home" context="{'group_by':'home_id'}"/>
                     <filter string="Pet" name="pet_type" context="{'group_by':'pet_id'}"/>
                 </group>
