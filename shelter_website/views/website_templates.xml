@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+
+    <!-- Shop grid: no price for products with hidden cart (as in the product page) -->
+    <template id="products_item_hide_cart_price" inherit_id="website_sale.products_item" name="Shelter: hide price of hidden-cart products">
+        <xpath expr="//div[hasclass('product_price')]" position="attributes">
+            <attribute name="t-if">not product.hide_cart</attribute>
+        </xpath>
+    </template>
+
+</odoo>

@@ -9,9 +9,11 @@ Website and eCommerce devs
     'depends': [
         'shelter_pet',
         'website_sale',
+        'website_sale_stock',
     ],
     'data': [
         'views/product_views.xml',
+        'views/website_templates.xml',
     ],
     'license': 'AGPL-3',
     'installable': True,
