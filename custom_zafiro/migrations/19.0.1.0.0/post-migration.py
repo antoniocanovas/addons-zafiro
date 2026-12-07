@@ -1,7 +1,9 @@
+import hashlib
 import json
 import logging
 
 from odoo import SUPERUSER_ID, api
+from odoo.tools import file_open
 
 _logger = logging.getLogger(__name__)
 
@@ -14,6 +16,8 @@ HEADER_CONTACT = [
     ('info@yourcompany.example.com', 'zafiroprotectora@gmail.com'),
     ('info@sucompañía.example.com', 'zafiroprotectora@gmail.com'),
 ]
+# base/static/img/res_company_logo.png of 17.0, set by the muk_web_appsbar install hook
+APPBAR_PLACEHOLDER_17_SHA1 = 'd5cce68bf4bb4ab57beaf766f3fb775cf8df0c83'
 # Website-specific copies (COW) that hold Zafiro's own content: kept as they are
 KEEP_WEBSITE_VIEWS = {
     'website.footer_custom',
@@ -35,6 +39,7 @@ def migrate(cr, version):
     _disable_product_terms(env)
     _set_header_contact(env)
     _archive_unused_pricelists(env)
+    _set_appbar_image(env)
 
 
 def _migrate_muk_colors(env):
@@ -118,3 +123,14 @@ def _archive_unused_pricelists(env):
     if env.ref('product.group_product_pricelist') in env.ref('base.group_user').implied_ids:
         return
     env['product.pricelist'].search([('item_ids', '=', False)]).action_archive()
+
+
+def _set_appbar_image(env):
+    """ MuK apps bar (installed in 17.0) got Odoo's "Your logo" placeholder: use the company logo. """
+    with file_open('base/static/img/res_company_logo.png', 'rb') as file:
+        placeholders = {APPBAR_PLACEHOLDER_17_SHA1, hashlib.sha1(file.read()).hexdigest()}
+    for company in env['res.company'].search([]):
+        image = env['ir.attachment'].search([
+            ('res_model', '=', 'res.company'), ('res_field', '=', 'appbar_image'), ('res_id', '=', company.id)])
+        if company.logo and (not image or image.checksum in placeholders):
+            company.appbar_image = company.logo
