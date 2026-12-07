@@ -8,6 +8,12 @@ _logger = logging.getLogger(__name__)
 # Backend colors customized with MuK Backend Theme in 16.0 ($o-brand-odoo / $o-brand-primary)
 ZAFIRO_COLORS = {'color_brand': '#7691c7', 'color_primary': '#f9bd73'}
 
+# Header contact shown in 16.0 (template_header_contact, removed in 19.0)
+HEADER_CONTACT = [
+    ('+1 555-555-5556', '+34 644 643 673'),
+    ('info@yourcompany.example.com', 'zafiroprotectora@gmail.com'),
+    ('info@sucompañía.example.com', 'zafiroprotectora@gmail.com'),
+]
 # Website-specific copies (COW) that hold Zafiro's own content: kept as they are
 KEEP_WEBSITE_VIEWS = {
     'website.footer_custom',
@@ -26,6 +32,9 @@ def migrate(cr, version):
     env = api.Environment(cr, SUPERUSER_ID, {})
     _migrate_muk_colors(env)
     _reset_website_template_copies(env)
+    _disable_product_terms(env)
+    _set_header_contact(env)
+    _archive_unused_pricelists(env)
 
 
 def _migrate_muk_colors(env):
@@ -71,3 +80,41 @@ def _reset_website_template_copies(env):
         _logger.info("Website template copy %s (%s) reset to the 19.0 template", key, view_id)
     env['ir.ui.view'].invalidate_model(['arch_db'])
     env.registry.clear_cache('templates')
+
+
+def _disable_product_terms(env):
+    """ Zafiro emptied the shop "Terms and Conditions" block (30-day money-back, shipping) in 16.0;
+        in 19.0 it is a new template (product_terms_and_conditions): disable it on every website. """
+    view = env.ref('website_sale.product_terms_and_conditions', raise_if_not_found=False)
+    if not view:
+        return
+    for website in env['website'].search([]):
+        # Writing with a website in context creates the website-specific copy, as the editor does
+        view.with_context(website_id=website.id).write({'active': False})
+
+
+def _set_header_contact(env):
+    """ The 19.0 header shows placeholder phone and email: put Zafiro's in a website-specific copy. """
+    view = env.ref('website.header_text_element', raise_if_not_found=False)
+    if not view:
+        return
+    for website in env['website'].search([]):
+        View = env['ir.ui.view'].with_context(website_id=website.id)
+        view.with_context(website_id=website.id).write({'priority': view.priority})  # creates the copy
+        copy = View.search([('key', '=', view.key), ('website_id', '=', website.id)], limit=1)
+        env.cr.execute("SELECT arch_db FROM ir_ui_view WHERE id = %s", (copy.id,))
+        arch = env.cr.fetchone()[0]
+        for old, new in HEADER_CONTACT:
+            arch = {lang: value.replace(old, new) for lang, value in arch.items()}
+        env.cr.execute("UPDATE ir_ui_view SET arch_db = %s WHERE id = %s", (json.dumps(arch), copy.id))
+    env['ir.ui.view'].invalidate_model(['arch_db'])
+    env.registry.clear_cache('templates')
+
+
+def _archive_unused_pricelists(env):
+    """ Pricelists are disabled in settings. In 19.0 saving the settings then archives every active
+        pricelist (and warns each time they are opened): archive now the ones without rules, which
+        change no price. """
+    if env.ref('product.group_product_pricelist') in env.ref('base.group_user').implied_ids:
+        return
+    env['product.pricelist'].search([('item_ids', '=', False)]).action_archive()

@@ -8,4 +8,12 @@
         </xpath>
     </template>
 
+    <!-- Product page: 19.0 shows description_ecommerce only; pets keep their data in description_sale -->
+    <template id="product_title_sale_description" inherit_id="website_sale.product_title" name="Shelter: sale description in product page">
+        <xpath expr="//div[@t-field='product.description_ecommerce']" position="after">
+            <div t-if="not product.description_ecommerce and product.description_sale"
+                 class="mb-3 text-muted" style="white-space: pre-line;" t-out="product.description_sale"/>
+        </xpath>
+    </template>
+
 </odoo>
