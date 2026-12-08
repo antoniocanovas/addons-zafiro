@@ -19,10 +19,10 @@ HEADER_CONTACT = [
 # base/static/img/res_company_logo.png of 17.0, set by the muk_web_appsbar install hook
 APPBAR_PLACEHOLDER_17_SHA1 = 'd5cce68bf4bb4ab57beaf766f3fb775cf8df0c83'
 # Website-specific copies (COW) that hold Zafiro's own content: kept as they are
+# (not header_call_to_action: same "Contáctenos" button as 19.0, whose variants need the 19.0 arch)
 KEEP_WEBSITE_VIEWS = {
     'website.footer_custom',
     'website.footer_copyright_company_name',
-    'website.header_call_to_action',
 }
 # Texts customized in 16.0 from the website editor, re-applied on the 19.0 templates (all languages)
 WEBSITE_TEXT_FIXES = {
